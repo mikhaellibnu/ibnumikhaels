@@ -1,0 +1,29 @@
+
+        /* Michael Ibnu: Mengatur jenis font utama website menjadi 'Inter'. Font ini membuat tampilan teks jadi lebih modern, bersih, dan mudah dibaca. 'sans-serif' digunakan sebagai cadangan jika font Inter gagal. */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Michael Ibnu: efek transisi halus pada semua perubahan tombol kalkulator. Tujuannya agar animasi klik atau hover terasa lebih lembut dan tidak tiba-tiba. */
+        .btn-calc {
+            transition: all 0.1s ease-in-out;
+        }
+        /* Michael Ibnu: Memberikan efek saat tombol ditekan. Tombol sedikit mengecil (scale 0.95) dan menampilkan bayangan, sehingga terlihat seperti benar-benar dipencet. */
+        .btn-calc:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        /* MODIFIKASI (Michael Ibnu): Membuat teks berjalan posisi absolute agar tidak mendorong kalkulator */
+        .running-text {
+            position: absolute; /* teks tidak mempengaruhi layout */
+            top: 50%; /* posisinya di tengah vertikal */
+            left: 0;
+            width: 100%;
+            font-size: 48px; /* MODIFIKASI: memperbesar teks */
+            font-weight: bold;
+            text-align: center;
+
+            color: white; /* MODIFIKASI: warna teks putih */
+
+            z-index: -1; /* MODIFIKASI: agar teks berjalan berada di belakang kalkulator */
+            pointer-events: none; /* MODIFIKASI: teks tidak bisa diklik dan tidak ganggu */
+        }

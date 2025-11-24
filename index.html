@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikhael's Calculator</title>
+    <!-- Michael Ibnu: Tag <script> itu fungsi nya untuk mengambil class-class milik Tailwind CSS supaya HTML bisa menggunakan class-class bawaan Tailwind. dan tagt <link> itu agar file css kita bisa 'dipanggil' sehingga terbaca oleh browsernya.  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-blue-900 text-white min-h-screen flex items-center justify-center p-4"></body>
+
+     <!-- MODIFIKASI (Michael Ibnu): Membuat teks berjalan yang tidak menggeser layout -->
+    <marquee 
+        class="running-text"  
+        behavior="scroll" 
+        direction="left"
+    >
+        <!-- MODIFIKASI (Michael Ibnu): Isi teks berjalan (Nama & NIM) -->
+        Muhammad Michael Ibnu Suwandi | 1710624149 | Bisnis Digital A
+    </marquee>
+
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4">
+        
+        <!-- Michael Ibnu: Kode ini menampilkan gambar status kalkulator, yang nantinya bisa berubah sesuai kondisi, misalkan: (normal, sukses, atau error) , alt itu teks alternatif kalau gambarnya gagal, dan class itu styling dari Tailwind CSS. -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/FFD700/ffffff?text=Ready?"
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Michael Ibnu: Kode ini membuat bagian layar atau display kalkulator, tempat menampilkan angka, input, dan hasil perhitungan. "readonly" berfungsi agar user tidak bisa ketik langsung hanya lewat tombol-tombol yang ada di kalkulator, dan "placeholder 0" berfungsi saat tampilan kosong, akan muncul angka 0 sebagai default nya. -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Michael Ibnu: Membuat container yang mengatur tombol kalkulator agar tersusun dalam 4 kolom dan memiliki jarak antar elemen. -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Michael Ibnu: Keempat tombol tersebut adalah tombol fungsi (C, DEL, %, /). Setiap tombol punya atribut data-value sebagai nilai yang akan diproses, dan class Tailwind untuk styling. -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Michael Ibnu: Sama seperti yang diatas namun ini di baris kedua. JavaScript akan membaca data-value tiap tombol saat ditekan, dan class Tailwind digunakan untuk styling tampilannya.  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!--  Michael Ibnu: Sama seperti yang diatas namun ini di baris ketiga. hover itu ketika cursor mouse diarahkan tapi tidak di klik,   -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!--  Michael Ibnu: Sama seperti yang diatas namun ini di baris keempat. data value itu untuk nilai nya ketika dibaca javascript, sedangkan clas itu untuk styling tampilannya.  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!--  Michael Ibnu: Sama seperti yang diatas namun ini di baris kelima. data value itu untuk nilai nya ketika dibaca javascript, sedangkan clas itu untuk styling tampilannya.  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
